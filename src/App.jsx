@@ -5,7 +5,7 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Menu from './pages/Menu';
 //import Shop from './pages/Shop';
-//import About from './pages/About';
+import About from './pages/About';
 
 function App() {
   return (
@@ -14,7 +14,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         { <Route path="/Menu" element={<Menu />} />}
-        {/* <Route path="/about" element={<About />} /> */}
+        {<Route path="/about" element={<About />} /> }
       </Routes>
     </>
   );
