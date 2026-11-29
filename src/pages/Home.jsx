@@ -1,6 +1,10 @@
 import useProducts from '../hooks/useProducts';
-import Hero from '../components/Hero';
 
+import Hero from '../components/Hero';
+import MenuSectionHeading from '../components/MenuSectionHeading';
+import ProductCard from "../components/ProductCard";
+import FeaturedOffers from '../components/FeaturedOffers';
+import AboutUs from '../components/AboutUs';
 
 
 export default function Home() {
@@ -13,9 +17,7 @@ export default function Home() {
     
     <div>  
         <Hero />
-        
-        
-     </div>
+    </div>
   );
 }
 
