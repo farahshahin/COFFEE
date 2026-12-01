@@ -1,5 +1,6 @@
 import useProducts from '../hooks/useProducts';
 import Hero from '../components/Hero';
+import BestSellers from '../components/BestSellers';
 
 
 
@@ -13,8 +14,8 @@ export default function Home() {
     
     <div>  
         <Hero />
-        
-        
+         <BestSellers/>
+         
      </div>
   );
 }
