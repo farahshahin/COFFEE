@@ -35,7 +35,7 @@ function CoffeeCup() {
 export default function Hero() {
   return (
     <section
-      className="position-relative w-100 overflow-hidden d-flex align-items-center"
+      className="hero-section position-relative w-100 overflow-hidden d-flex align-items-center"
       style={{
         minHeight: "calc(100vh - 80px)",
         backgroundColor: "#2B1E18",
@@ -228,17 +228,13 @@ export default function Hero() {
         }
 
         @media (max-width: 768px) {
-          section {
+          .hero-section {
             background-position: 60% center;
-          }
-
-          section > div:nth-of-type(1) {
-            background: rgba(43, 30, 24, 0.78) !important;
           }
         }
 
         @media (max-width: 480px) {
-          section {
+          .hero-section {
             min-height: calc(100vh - 70px) !important;
           }
         }

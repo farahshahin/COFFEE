@@ -26,3 +26,31 @@ h1, h2, h3, h4, h5,.coffee-logo span,span,.menu-links .nav-link {
   background-color: #B88955;
   color: #2B1E18;
 }
+/* Global Background */
+:root {
+  --bs-body-bg: #F5EFE6;
+  --bs-secondary-bg: #F5EFE6;
+  --bs-tertiary-bg: #F5EFE6;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  background-color: #F5EFE6 !important;
+}
+
+body {
+  margin: 0;
+  background-color: #F5EFE6 !important;
+}
+/* Mobile Background */
+@media (max-width: 767.98px) {
+  html,
+  body,
+  #root {
+    background-color: #F5EFE6 !important;
+  }
+  
+}

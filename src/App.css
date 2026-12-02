@@ -1,0 +1,38 @@
+/* Global Background */
+:root {
+  --bs-body-bg: #F5EFE6;
+  --bs-secondary-bg: #F5EFE6;
+  --bs-tertiary-bg: #F5EFE6;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  background-color: #F5EFE6 !important;
+}
+
+body {
+  margin: 0;
+}
+
+/* Global Horizontal Spacing */
+#root {
+  padding-left: 12px;
+  padding-right: 12px;
+  box-sizing: border-box;
+}
+
+/* Mobile Background */
+@media (max-width: 787.6px) {
+  html,
+  body,
+  #root {
+    background-color: #F5EFE6 !important;
+  }
+
+  section {
+    min-height: calc(100vh - 70px) !important;
+  }
+}
