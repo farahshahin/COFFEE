@@ -1,9 +1,10 @@
-
 import { Container, Row, Col, Button } from "react-bootstrap";
 import useProducts from "../hooks/useProducts";
+import { useCart } from "../hooks/useCart";
 
 export default function BestSellers() {
   const { products, loading, error } = useProducts();
+  const { addToCart } = useCart();
 
   if (loading) {
     return <p>Loading products...</p>;
@@ -332,7 +333,12 @@ export default function BestSellers() {
                           </span>
                         </div>
                         <p className="product-note"> {product.note}</p>
-                        <Button className="quick-add-button">+ Add to cart</Button>
+                        <Button
+                            className="quick-add-button"
+                            onClick={() => addToCart(product)}
+                        >
+                          + Add to cart
+                        </Button>
                       </div>
 
                     </div>

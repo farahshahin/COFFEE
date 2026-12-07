@@ -1,22 +1,35 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
+import { useCart } from "../hooks/useCart";
 
 export default function ProductCard({ product }) {
   const [isAdded, setIsAdded] = useState(false);
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
-  // Add product temporarily, then return to the original button
-  const handleAddToCart = () => {
-    setIsAdded(true);
+  const { addToCart } = useCart();
 
-    setTimeout(() => {
+  // Reset added state automatically
+  useEffect(() => {
+    if (!isAdded) return;
+
+    const timer = setTimeout(() => {
       setIsAdded(false);
     }, 1200);
+
+    return () => clearTimeout(timer);
+  }, [isAdded]);
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    setIsAdded(true);
   };
 
   return (
-    <>
-      <style>{`
+      <>
+        <style>{`
         .product-card {
           background-color: #f8efe1;
           border: none;
@@ -37,12 +50,50 @@ export default function ProductCard({ product }) {
           height: 260px;
           overflow: hidden;
           border-radius: 22px;
+          background-color: #e9dcc9;
         }
 
         .product-image {
           width: 100%;
           height: 100%;
           object-fit: cover;
+          display: block;
+          transition: opacity 0.3s ease;
+        }
+
+        .product-image.loading {
+          opacity: 0;
+        }
+
+        .product-image.loaded {
+          opacity: 1;
+        }
+
+        .image-placeholder {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #98785b;
+          font-size: 13px;
+          background: linear-gradient(
+            110deg,
+            #e9dcc9 30%,
+            #f5eadb 50%,
+            #e9dcc9 70%
+          );
+          background-size: 200% 100%;
+          animation: imageShimmer 1.5s infinite;
+        }
+
+        @keyframes imageShimmer {
+          from {
+            background-position: 200% 0;
+          }
+          to {
+            background-position: -200% 0;
+          }
         }
 
         .product-category {
@@ -54,6 +105,7 @@ export default function ProductCard({ product }) {
           padding: 6px 12px;
           border-radius: 30px;
           font-size: 11px;
+          z-index: 2;
         }
 
         .product-price {
@@ -69,6 +121,7 @@ export default function ProductCard({ product }) {
           align-items: center;
           justify-content: center;
           font-family: Georgia, serif;
+          z-index: 2;
         }
 
         .product-name {
@@ -80,7 +133,7 @@ export default function ProductCard({ product }) {
 
         .add-to-cart-btn {
           width: 100%;
-          height: 52px;
+          min-height: 52px;
           background: transparent;
           border: 1px solid #dfd1bd;
           border-radius: 30px;
@@ -95,11 +148,13 @@ export default function ProductCard({ product }) {
         .add-to-cart-btn:hover {
           background-color: #70452c;
           color: white;
+          border-color: #70452c;
         }
 
         .add-cart-icon {
           width: 34px;
           height: 34px;
+          flex-shrink: 0;
           border-radius: 50%;
           background-color: #c69a6d;
           color: #70452c;
@@ -110,75 +165,95 @@ export default function ProductCard({ product }) {
           transition: all 0.3s ease;
         }
 
-        /* Added state */
         .add-cart-icon.added {
-          background-color: #6b8e6e;
-          color: white;
+          background-color: #ffffff;
+          color: #70452c;
           animation: addedPop 0.3s ease;
         }
 
-        /* Checkmark animation */
+        .add-to-cart-btn.added-btn,
+        .add-to-cart-btn.added-btn:hover {
+          border-color: #ffffff;
+          color: #70452c;
+          background-color: #ffffff;
+        }
+
         @keyframes addedPop {
           0% {
             transform: scale(0.5);
             opacity: 0;
           }
-
           70% {
             transform: scale(1.2);
             opacity: 1;
           }
-
           100% {
             transform: scale(1);
             opacity: 1;
           }
         }
-
-        .add-to-cart-btn.added-btn {
-          border-color: #6b8e6e;
-          color: #6b8e6e;
-        }
       `}</style>
 
-      <Card className="product-card">
-        <div className="product-image-wrapper">
-          <Card.Img
-            src={product.img}
-            alt={product.name}
-            className="product-image"
-          />
+        <Card className="product-card">
+          <div className="product-image-wrapper">
+            {!imageLoaded && !imageError && (
+                <div className="image-placeholder">
+                  Loading image...
+                </div>
+            )}
 
-          <span className="product-category">
+            {imageError ? (
+                <div className="image-placeholder">
+                  Image unavailable
+                </div>
+            ) : (
+                <Card.Img
+                    src={product.img}
+                    alt={product.name}
+                    className={`product-image ${
+                        imageLoaded ? "loaded" : "loading"
+                    }`}
+                    loading="lazy"
+                    decoding="async"
+                    onLoad={() => setImageLoaded(true)}
+                    onError={() => setImageError(true)}
+                />
+            )}
+
+            <span className="product-category">
             {product.cat}
           </span>
 
-          <span className="product-price">
+            <span className="product-price">
             ${product.price}
           </span>
-        </div>
+          </div>
 
-        <Card.Body className="p-2 pt-3">
-          <Card.Title className="product-name">
-            {product.name}
-          </Card.Title>
+          <Card.Body className="p-2 pt-3">
+            <Card.Title className="product-name">
+              {product.name}
+            </Card.Title>
 
-          <Button
-            className={`add-to-cart-btn ${isAdded ? "added-btn" : ""}`}
-            onClick={handleAddToCart}
-          >
+            <Button
+                className={`add-to-cart-btn ${
+                    isAdded ? "added-btn" : ""
+                }`}
+                onClick={handleAddToCart}
+            >
             <span>
               {isAdded ? "Added to cart" : "Add to cart"}
             </span>
 
-            <span
-              className={`add-cart-icon ${isAdded ? "added" : ""}`}
-            >
+              <span
+                  className={`add-cart-icon ${
+                      isAdded ? "added" : ""
+                  }`}
+              >
               {isAdded ? "✓" : "+"}
             </span>
-          </Button>
-        </Card.Body>
-      </Card>
-    </>
+            </Button>
+          </Card.Body>
+        </Card>
+      </>
   );
 }

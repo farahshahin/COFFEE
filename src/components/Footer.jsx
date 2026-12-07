@@ -2,7 +2,7 @@ import { Container, Row, Col } from "react-bootstrap";
 
 export default function Footer() {
   return (
-    <footer className="position-relative overflow-hidden" style={{ backgroundColor: "#493326", color: "#F5EFE6" }}>
+    <footer className="position-relative overflow-hidden" style={{ backgroundColor: "#493326", color: "#F5EFE6",}}>
       <Container className="position-relative py-5" style={{ zIndex: 1 }}>
         <Row className="gy-4">
           {/* Logo and Social Media */}
@@ -81,8 +81,6 @@ export default function Footer() {
               <a href="/contact" className="text-decoration-none small" style={{ color: "#F5EFE6" }}>Contact</a>
             </div>
           </Col>
-
-          {/* Visit */}
           {/* Visit */}
           <Col xs={6} md={4} lg={3}>
             <h6 className="small text-uppercase mb-3" style={{ color: "#B88955" }}>
@@ -132,19 +130,7 @@ export default function Footer() {
         </div>
       </Container>
 
-      {/* Background Word */}
-      <div
-        className="position-absolute bottom-0 start-50 translate-middle-x pe-none text-nowrap fw-bold"
-        style={{
-          fontSize: "clamp(4rem, 14vw, 12rem)",
-          lineHeight: "0.8",
-          color: "#F5EFE6",
-          opacity: 0.04,
-          zIndex: 0
-        }}
-      >
-        COFFEE
-      </div>
+
     </footer>
   );
 }

@@ -11,10 +11,7 @@ export default function Home() {
   if (error) return <p>Error: {error.message}</p>;
 
   return (
-    <main
-      className="w-100"
-      style={{ backgroundColor: '#F5EFE6' }}
-    >
+    <main className="w-100" style={{ backgroundColor: '#F5EFE6' }}>
       <Hero />
       <BestSellers />
       <WhyChooseUs />
