@@ -11,6 +11,7 @@ import Menu from "./pages/Menu";
 import About from "./pages/About";
 import Checkout from "./pages/Checkout";
 import OrderSuccess from "./pages/OrderSuccess";
+import Contact from "./pages/Contact.jsx";
 
 export default function App() {
     return (
@@ -22,7 +23,10 @@ export default function App() {
                 <Route path="/menu" element={<Menu />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/checkout" element={<Checkout />} />
-                <Route path="/order-success" element={<OrderSuccess />} />
+                <Route path="/order-success" element={<OrderSuccess />} />                <Route path="/order-success" element={<OrderSuccess />} />
+                <Route path="/contact" element={<Contact />} />
+
+
 
                 <Route
                     path="*"
