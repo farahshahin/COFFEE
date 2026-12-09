@@ -1,7 +1,8 @@
-
 import { useState, useEffect } from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
+import {useNavigate} from "react-router-dom"
+
 import { useCart } from "../hooks/useCart";
 
 export default function ProductCard({ product }) {
@@ -10,7 +11,7 @@ export default function ProductCard({ product }) {
   const [imageError, setImageError] = useState(false);
 
   const { addToCart } = useCart();
-
+  const navigate = useNavigate();
   // Reset added state automatically
   useEffect(() => {
     if (!isAdded) return;
@@ -194,7 +195,7 @@ export default function ProductCard({ product }) {
         }
       `}</style>
 
-        <Card className="product-card">
+        <Card className="product-card" onClick={() => navigate(`/product/${product.id}`)}>
           <div className="product-image-wrapper">
             {!imageLoaded && !imageError && (
                 <div className="image-placeholder">

@@ -1,4 +1,4 @@
-import { useIsMobile } from "../hooks/useMobile";
+import useIsMobile from "../hooks/useMobile";
 import MenuFilter from "./MenuFilter";
 import MenuSort from "./MenuSort";
 

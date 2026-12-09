@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import useProducts from "../hooks/useProducts";
-import { useIsMobile } from "../hooks/useMobile";
+import useIsMobile from "../hooks/useMobile";
 import ProductCard from "../components/ProductCard";
 import MenuSectionHeader from "../components/MenuSectionHeader";
 import MenuFilter from "../components/MenuFilter";

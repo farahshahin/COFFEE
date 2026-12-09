@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Navbar as BootstrapNavbar, Container } from "react-bootstrap";
 import { NavLink, useLocation } from "react-router-dom";
-import { useIsMobile } from "../hooks/useMobile";
+import useIsMobile from "../hooks/useMobile";
 import { useCart } from "../hooks/useCart";
 
 export default function Navbar() {
